@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Media Streamer</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121212; color: white; text-align: center; padding-top: 50px; }
+        input { padding: 10px; width: 300px; border-radius: 5px; border: none; font-size: 16px; }
+        button { padding: 10px 20px; border-radius: 5px; border: none; background: #1DB954; color: white; font-weight: bold; cursor: pointer; }
+        audio { margin-top: 30px; width: 400px; }
+    </style>
+</head>
+<body>
+
+    <h1>🎵 Superfast C++ Media Streamer</h1>
+    
+    <input type="text" id="searchQuery" placeholder="Search a song (e.g., husn)">
+    <button onclick="playSong()">Play</button>
+
+    <br>
+    
+    <audio id="player" controls autoplay></audio>
+
+    <script>
+        function playSong() {
+            const query = document.getElementById('searchQuery').value;
+            if (!query) return;
+
+            const player = document.getElementById('player');
+            
+            // By setting the source to our Node.js API, the browser requests the file.
+            // Node connects to C++, and the stream begins instantly!
+            player.src = `/stream?q=${encodeURIComponent(query)}`;
+            player.play();
+        }
+    </script>
+
+</body>
+</html>
