@@ -1,5 +1,12 @@
 #include "YTDownloader.h"
 
+#include <array>
+#include <functional>
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <stdexcept>
+
 YoutubeDownloader::YoutubeDownloader() {
   std::cout << "Initializing Downloader!\n Program running...\n";
 }

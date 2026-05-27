@@ -1,7 +1,8 @@
+#pragma once
+
 #include <algorithm>
 #include <atomic>
 #include <chrono>
-
 #include <cstring>
 #include <fcntl.h>
 #include <iostream>
