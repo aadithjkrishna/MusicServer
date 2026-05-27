@@ -6,6 +6,8 @@
 
 enum FileType { VIDEO, AUDIO, UNKNOWN };
 
+const std::string library_path = "/home/aadith/Documents/CPP/Networking/db/library.db";
+
 struct Files {
   FileType type = UNKNOWN;
   long long filesize = 0;
@@ -28,6 +30,8 @@ struct FileInfo {
 
 struct Library {
   std::vector<Files> files;
+
+  std::string db_path = library_path;
 
   void sortByRelevance() {
     std::sort(files.begin(), files.end(), [](const Files &a, const Files &b) {
@@ -72,7 +76,7 @@ struct Library {
                 << "Relevance: " << item.relevance << '\n';
     }
   }
-  void loadFromFile(const std::string &db_path) {
+  void loadFromFile() {
     std::ifstream in(db_path, std::ios::binary);
     if (!in.is_open()) {
       std::cout << "No existing library database found. Starting fresh.\n";
@@ -100,7 +104,7 @@ struct Library {
               << ".\n";
   }
 
-  void saveToFile(const std::string &db_path) const {
+  void saveToFile() const {
     std::ofstream out(db_path, std::ios::binary | std::ios::trunc);
     if (!out.is_open()) {
       std::cerr << "Failed to open database for saving!\n";

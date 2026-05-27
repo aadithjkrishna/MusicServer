@@ -1,13 +1,9 @@
-
-#include "YTDownloader.h"
-#include "library.h"
 #include <algorithm>
 #include <atomic>
 #include <chrono>
-#include <csignal>
+
 #include <cstring>
 #include <fcntl.h>
-#include <fstream>
 #include <iostream>
 #include <mutex>
 #include <netinet/in.h>
@@ -16,7 +12,9 @@
 #include <sys/stat.h>
 #include <thread>
 #include <unistd.h>
-#include <vector>
+
+#include "YTDownloader.h"
+#include "library.h"
 
 class MediaServer {
 public:
@@ -31,7 +29,7 @@ public:
   MediaServer() {
     server_fd = -1;
     is_running = true;
-    media_library.loadFromFile("library.db");
+    media_library.loadFromFile();
 
     maintenance_thread = std::thread(&MediaServer::maintenanceWorker, this);
   }
@@ -43,7 +41,7 @@ public:
       maintenance_thread.join();
     }
 
-    media_library.saveToFile("library.db");
+    media_library.saveToFile();
   }
   int initializeServer() {
     server_fd = socket(AF_INET, SOCK_STREAM, 0);

@@ -38,7 +38,7 @@ template <typename F> void YoutubeDownloader::exec(const char *cmd, F func) {
     throw std::runtime_error("popen() failed!");
   }
   int i = 0;
-  bool bool_var = false;
+  // bool bool_var = false;
   while (fgets(buffer.data(), buffer.size(), pipe.get()) != nullptr) {
     std::string line = buffer.data();
     if (!func(line, i))

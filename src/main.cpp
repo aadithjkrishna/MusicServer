@@ -1,3 +1,5 @@
+#include <csignal>
+
 #include "media_server.h"
 
 MediaServer *global_server = nullptr;

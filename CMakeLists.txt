@@ -19,7 +19,7 @@ set(SOURCES
 add_executable(media_app ${SOURCES})
 
 target_include_directories(media_app PRIVATE
-    ${PROJECT_SOURCE_DIR}/src
+    ${PROJECT_SOURCE_DIR}/include
 )
 
 set_target_properties(media_app PROPERTIES
