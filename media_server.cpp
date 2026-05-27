@@ -75,7 +75,8 @@ struct Library {
   void addFile(const Files &file) {
     files.push_back(file);
     for (auto item : files) {
-      std::cout << "File: " << item.get_name() << "Relevance: " << item.relevance << '\n';
+      std::cout << "File: " << item.get_name()
+                << "Relevance: " << item.relevance << '\n';
     }
   }
   void loadFromFile(const std::string &db_path) {
@@ -199,7 +200,6 @@ public:
     struct sockaddr_in client_address = {0};
     socklen_t addrlen = sizeof(client_address);
 
-    // 1. Change 'true' to 'is_running'
     while (is_running) {
       int new_socket =
           accept(server_fd, (struct sockaddr *)&client_address, &addrlen);
@@ -208,7 +208,6 @@ public:
         std::thread t(&MediaServer::handle_client, this, new_socket);
         t.detach();
       } else {
-        // 2. If accept fails AND we are shutting down, break the loop!
         if (!is_running) {
           break;
         }
@@ -250,7 +249,8 @@ private:
   }
   void handle_client(int socket) {
     while (true) {
-      const char *requestSearchQuery = "Enter the query to search and download: ";
+      const char *requestSearchQuery =
+          "Enter the query to search and download: ";
       send(socket, requestSearchQuery, strlen(requestSearchQuery), 0);
 
       char buffer[1024] = {0};
@@ -360,13 +360,12 @@ MediaServer *global_server = nullptr;
 void handle_sigint(int sig) {
   std::cout << "\nCaught signal " << sig << " (Ctrl+C). Shutting down...\n";
   if (global_server) {
-    global_server->is_running = false; // 1. Tell all loops to stop!
+    global_server->is_running = false;
 
     if (global_server->server_fd != -1) {
-      // 2. Safely unblock the accept() call
       shutdown(global_server->server_fd, SHUT_RDWR);
       close(global_server->server_fd);
-      global_server->server_fd = -1; // Prevent double-closing
+      global_server->server_fd = -1;
     }
   }
 }
